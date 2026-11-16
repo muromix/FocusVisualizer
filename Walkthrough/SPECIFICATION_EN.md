@@ -1,6 +1,6 @@
 # Focus Visualizer - Master Specification (English)
 
-**Applies to**: v0.9.9.4 Alpha
+**Applies to**: v0.9.9.5 Alpha
 
 ## 1. Application Overview
 A viewer that extracts the metadata recorded by the camera (AF position, subject recognition, shooting info, etc.) from Sony Alpha and Canon EOS RAW images, and overlays the AF frames on the image while staying in sync with Adobe Lightroom Classic.
@@ -40,8 +40,8 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### Supported Platforms
 | OS | Package | How to Launch | Current Release |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.4 Alpha** |
-| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.4 Alpha** |
+| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.5 Alpha** |
+| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.5 Alpha** |
 
 ---
 
@@ -50,6 +50,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### 📸 Focus Visualization & Analysis
 *   **AF Frames**: Displays the AF position recorded by the camera (toggle with `F`).
 *   **Sony Alpha**: In addition to the AF position, Focus Info shows the AF area and subject recognition settings (human eye, animal, etc.). Face frames are currently turned off while we review their issues.
+*   **Green Cross (Sony Alpha, Flexible Spot L / XL)**: With a large spot, the green frame shows where you placed the spot, and a green cross marks the point the camera actually focused on. The cross appears only when the two positions differ.
 *   **Spot Size (Sony Alpha)**: For photos taken with Flexible Spot, Focus Info shows the spot size (XS / S / M / L / XL). It is shown only when the recorded frame matches one of these sizes. With a tracking AF area, it shows "Tracking".
 *   **Canon EOS**: Displays AF areas from Canon EOS R series metadata.
 *   **Focus Peaking**: Detects high-contrast (in-focus) areas in the displayed image and overlays them (`P`). Adjust the threshold with `↑` / `↓`.
@@ -58,7 +59,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### 🔄 Lightroom Sync
 *   **Selection Follow**: Selecting a photo in Lightroom switches the viewer. Pressing `←` / `→` in the viewer moves the selection in Lightroom as well.
 *   **Write-Back**: Ratings (`1`-`5`), color labels (`6`-`9`, `0`), and flags (Pick / Reject) are applied to Lightroom.
-*   **Develop Edits Are Not Reflected**: Crops, rotations, exposure, and other adjustments made in Lightroom are not reflected in the viewer (see Section 4).
+*   **Develop Edits Are Not Reflected**: Crops, straightening, exposure, and other adjustments made in Lightroom are not reflected in the viewer (see Section 4). Rotations in 90° steps are reflected, and the AF frame turns with the photo.
 
 ### 💎 Quality Control
 | Mode | Resolution | Characteristics | Default Status |
@@ -68,7 +69,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 
 *   **Browsing Detection**: While `←` / `→` are pressed in quick succession (less than 280ms apart), only the lightweight image is shown regardless of the quality setting, prioritizing navigation speed.
 *   **Quality Lock (`L`)**: When enabled in Full quality, moving to the next photo waits until the Full quality image is displayed (released after about 2.5s if there is no response).
-*   **Prefetch**: Metadata for neighboring photos is loaded in advance for faster navigation.
+*   **Prefetch**: Metadata and images for neighboring photos are loaded in advance for faster navigation.
 
 ### 🪟 Full Mode and Lite Mode
 *   **Full Mode**: A window with information panels that opens at the right edge of the screen.
@@ -82,7 +83,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 This project does not aim to be a generic image editor. It is a specialized tool for **culling** — selecting the best shots quickly from a large number of RAW files.
 
 1.  **Check the Image as the Camera Recorded It**:
-    Crops, rotations, exposure, and other adjustments made in Lightroom are not reflected. AF frames are overlaid on the image as recorded by the camera.
+    Crops, straightening, exposure, and other adjustments made in Lightroom are not reflected (rotations in 90° steps are). AF frames are overlaid on the image as recorded by the camera.
 2.  **Decision Support**:
     Beyond displaying the image, the viewer shows the AF position and subject recognition state (face, animal, bird, etc.) so you can judge focus without hesitation.
 3.  **Independence & Agility**:

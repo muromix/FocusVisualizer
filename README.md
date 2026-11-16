@@ -44,7 +44,7 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 | **Mac** | Apple Silicon, macOS 13 (Ventura) or later |
 
 - Nikon, Fujifilm and other brands are not supported yet.
-- Crops, rotations and other edits made in Lightroom are not shown in the viewer. This is by design: AF frames are drawn on the image as the camera recorded it.
+- Crops, straightening and other edits made in Lightroom are not shown in the viewer (90° rotations are). This is by design: AF frames are drawn on the image as the camera recorded it.
 
 ## Getting started
 
