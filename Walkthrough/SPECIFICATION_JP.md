@@ -1,9 +1,9 @@
 # Focus Visualizer - 全体仕様書 (Master Specification - Japanese)
 
-**対象バージョン**: v0.9.9.5 Alpha
+**対象バージョン**: v0.9.9.6 Alpha
 
 ## 1. アプリケーション概要 (Overview)
-Sony α・Canon EOS で撮影した RAW 画像から、カメラが記録したメタデータ（AF 位置、被写体認識、撮影情報など）を取り出し、Lightroom Classic と連動しながら AF 枠を重ねて表示するビューアーです。
+Sony α・Canon EOS・Nikon Z で撮影した RAW 画像から、カメラが記録したメタデータ（AF 位置、被写体認識、撮影情報など）を取り出し、Lightroom Classic と連動しながら AF 枠を重ねて表示するビューアーです。
 
 ### 公開リポジトリ (Official Repository)
 - **GitHub**: [https://github.com/muromix/FocusVisualizer](https://github.com/muromix/FocusVisualizer)
@@ -40,8 +40,8 @@ Electron の推奨設定に沿って、画面側（レンダラー）の権限�
 ### 対応プラットフォーム (Supported Platforms)
 | OS | 配布形式 | 起動方法 | 公開中の版 |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (64bit)** | ZIP（実行環境・ExifTool 同梱。インストール不要） | Lightroom の [ライブラリ] ＞ [プラグインエクストラ] | **v0.9.9.5 Alpha** |
-| **macOS（Apple シリコン）** | `Focus Visualizer.app` | Lightroom の [ライブラリ] ＞ [プラグインエクストラ] | **v0.9.9.5 Alpha** |
+| **Windows 10 / 11 (64bit)** | ZIP（実行環境・ExifTool 同梱。インストール不要） | Lightroom の [ライブラリ] ＞ [プラグインエクストラ] | **v0.9.9.6 Alpha** |
+| **macOS（Apple シリコン）** | `Focus Visualizer.app` | Lightroom の [ライブラリ] ＞ [プラグインエクストラ] | **v0.9.9.6 Alpha** |
 
 ---
 
@@ -53,6 +53,7 @@ Electron の推奨設定に沿って、画面側（レンダラー）の権限�
 *   **緑の十字（Sony α のフレキシブルスポット L・XL）**: 大きなスポットでは、緑の枠をスポットを置いた位置に、カメラが実際にピントを合わせた点に緑の十字を表示します。2 つの位置が違うときだけ十字が出ます。
 *   **Spot Size（Sony α）**: フレキシブルスポットで撮った写真では、スポットの大きさ（XS / S / M / L / XL）を Focus Info に表示します。記録された枠がこのどれかの大きさに合うときだけ表示し、AF エリアがトラッキングのときは「Tracking」と表示します。
 *   **Canon EOS**: EOS R シリーズのメタデータから AF エリアを表示します。
+*   **Nikon Z**: NEF に記録された AF エリア（位置と大きさ）を表示します。撮像範囲が DX・1:1・16:9 の写真にも合わせます。Z8・Z9 のオートエリア AF で使われた AF 点だけが記録された写真では、点ごとに小さな枠で表示します（DX・16:9 では表示しません）。Subject Distance にはレンズが記録した距離を表示します（無限遠は ∞）。Z5・Z6・Z6II・Z6III・Z7・Z7II・Z9・Z50・Zf・Zfc で確かめました。オートエリアで 81 点の格子だけが記録された写真（Z6・Z6II・Z7・Z7II・Z30・Z50・Zfc。Z5II などの別の格子も同じ）や、AF の位置が記録されていない写真では枠を出しません。一眼レフ（D シリーズ）は確かめていません。
 *   **フォーカスピーキング**: 表示中の画像からコントラストの強い部分（ピントの合った部分）を検出して重ねて表示します（`P` キー）。しきい値は `↑` / `↓` で調整できます。
 *   **日本語パス対応**: 写真のフォルダ名に日本語が含まれていても表示できるよう、文字化けを補正する処理を備えています。
 

@@ -2,7 +2,7 @@
 
 **See where your camera focused — right beside Lightroom Classic.**
 
-Lightroom Classic の横に、カメラが記録した AF の位置を表示するビューアーです（Sony α / Canon EOS）。→ [日本語の説明](#日本語)
+Lightroom Classic の横に、カメラが記録した AF の位置を表示するビューアーです（Sony α / Canon EOS / Nikon Z）。→ [日本語の説明](#日本語)
 
 [![Latest release](https://img.shields.io/github/v/release/muromix/FocusVisualizer?include_prereleases&label=release)](https://github.com/muromix/FocusVisualizer/releases/latest)
 ![Platforms](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%20(Apple%20Silicon)-blue)
@@ -27,6 +27,7 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 - **Jump to the focus point at 1:1** — `Space` zooms to 100%, centered on the AF point.
 - **Cull without switching windows** — ratings (`1`–`5`), color labels and Pick / Reject set in the viewer are applied to Lightroom.
 - **Focus info for Sony α** — AF area, subject recognition settings and Flexible Spot size.
+- **Nikon Z** — the AF area recorded in the NEF, also with DX / 1:1 / 16:9 image areas, and the focus distance (∞ at infinity).
 - **Focus peaking** — highlights in-focus areas (`P`).
 - **Lite Mode** — a small, always-on-top window that sits beside Lightroom.
 - **Fast** — images and metadata are read straight from the RAW file, without waiting for Lightroom's previews. While you flick through photos quickly, a lighter image is shown first.
@@ -38,12 +39,13 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 
 | | |
 | :--- | :--- |
-| **Cameras** | Sony α, Canon EOS R series (RAW files) |
+| **Cameras** | Sony α, Canon EOS R series, Nikon Z (RAW files) |
 | **Lightroom** | Lightroom Classic (v12.0 or later recommended) |
 | **Windows** | Windows 10 / 11 (64-bit). Portable — no installation, all runtimes bundled |
 | **Mac** | Apple Silicon, macOS 13 (Ventura) or later |
 
-- Nikon, Fujifilm and other brands are not supported yet.
+- Nikon Z: checked with Z5, Z6, Z6II, Z6III, Z7, Z7II, Z9, Z50, Zf and Zfc. Some Auto-area photos record only an 81-point grid; no frame is shown for them. Nikon DSLRs (D-series) have not been checked.
+- Fujifilm and other brands are not supported yet.
 - Crops, straightening and other edits made in Lightroom are not shown in the viewer (90° rotations are). This is by design: AF frames are drawn on the image as the camera recorded it.
 
 ## Getting started
@@ -95,10 +97,11 @@ If Focus Visualizer saves you time, please consider supporting its development.
 - **合った所を等倍で**: `Space` で、AF の位置を中心に 100% 表示
 - **その場で選別**: ビューアーで付けたレーティング・カラーラベル・フラグは Lightroom に反映されます
 - **Sony α のピント情報**: AF エリア・被写体認識の設定・Flexible Spot の大きさ
+- **Nikon Z**: NEF に記録された AF エリア（DX・1:1・16:9 の撮像範囲にも対応）とピントの距離（無限遠は ∞）。オートエリアで 81 点の格子だけが記録された写真では枠は出ません
 - **ピーキング**（`P`）・**Lite モード**（Lightroom の横に置ける小さな窓）
 - **すべて手元で動作**: インターネットに接続せず、情報も集めません。RAW ファイルは読むだけで、書き換えません
 
-**対応**: Sony α・Canon EOS R シリーズの RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）
+**対応**: Sony α・Canon EOS R シリーズ・Nikon Z の RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）
 
 **はじめかた**: [Releases](https://github.com/muromix/FocusVisualizer/releases/latest) から ZIP をダウンロードし、[導入の手引き](Walkthrough/INSTALLATION_GUIDE_JP.md) に沿って Lightroom にプラグインを登録します。個人の利用は無料です。応援は [BOOTH](https://angieslab.booth.pm/) から。
 

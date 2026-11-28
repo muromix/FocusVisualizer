@@ -29,7 +29,7 @@ While Adobe Lightroom Classic is powerful for color and composition, determining
 - **Sticky Zoom (Logic-Driven)**: Not just a zoom; it calculates the precise normalized coordinates of the primary AF point to center the view instantly.
 
 ### II. Advanced Logistics (Analysis)
-- **Multi-Brand Support**: Parsing for **Sony Alpha** and **Canon EOS R series** metadata.
+- **Multi-Brand Support**: Parsing for **Sony Alpha**, **Canon EOS R series** and **Nikon Z** metadata.
 - **Focus Peaking**: Contrast-detection overlay that highlights in-focus areas, with an adjustable threshold.
 
 ### III. Architected for Pros (Reliability)
@@ -112,7 +112,7 @@ Adobe Lightroom Classicは色調補正や構図の追い込みには強力です
 - **ロジック主導の吸い付きズーム**: 単なる拡大ではなく、AF情報の正規化座標を瞬時に計算。スペースキー一つで「ピント位置が画面中央に来る」よう、視線を誘導するUXを提供します。
 
 ### II. 高度な解析エンジン (Analysis)
-- **マルチブランド対応**：Sony α と Canon EOS R シリーズのメタデータを解析します。
+- **マルチブランド対応**：Sony α・Canon EOS R シリーズ・Nikon Z のメタデータを解析します。
 - **フォーカスピーキング**：ピントの合った部分をコントラスト検出で強調表示します。しきい値は調整できます。
 
 ### III. プロ仕様の設計 (Reliability)

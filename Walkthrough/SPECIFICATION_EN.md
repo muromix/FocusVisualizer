@@ -1,9 +1,9 @@
 # Focus Visualizer - Master Specification (English)
 
-**Applies to**: v0.9.9.5 Alpha
+**Applies to**: v0.9.9.6 Alpha
 
 ## 1. Application Overview
-A viewer that extracts the metadata recorded by the camera (AF position, subject recognition, shooting info, etc.) from Sony Alpha and Canon EOS RAW images, and overlays the AF frames on the image while staying in sync with Adobe Lightroom Classic.
+A viewer that extracts the metadata recorded by the camera (AF position, subject recognition, shooting info, etc.) from Sony Alpha, Canon EOS and Nikon Z RAW images, and overlays the AF frames on the image while staying in sync with Adobe Lightroom Classic.
 
 ### Official Repository
 - **GitHub**: [https://github.com/muromix/FocusVisualizer](https://github.com/muromix/FocusVisualizer)
@@ -40,8 +40,8 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### Supported Platforms
 | OS | Package | How to Launch | Current Release |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.5 Alpha** |
-| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.5 Alpha** |
+| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.6 Alpha** |
+| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.6 Alpha** |
 
 ---
 
@@ -53,6 +53,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 *   **Green Cross (Sony Alpha, Flexible Spot L / XL)**: With a large spot, the green frame shows where you placed the spot, and a green cross marks the point the camera actually focused on. The cross appears only when the two positions differ.
 *   **Spot Size (Sony Alpha)**: For photos taken with Flexible Spot, Focus Info shows the spot size (XS / S / M / L / XL). It is shown only when the recorded frame matches one of these sizes. With a tracking AF area, it shows "Tracking".
 *   **Canon EOS**: Displays AF areas from Canon EOS R series metadata.
+*   **Nikon Z**: Shows the AF area recorded in the NEF (position and size), also for photos taken with a DX / 1:1 / 16:9 image area. For Z8 / Z9 Auto-area AF photos that record only the AF points used, each point is shown as a small frame (not with DX / 16:9). Subject Distance shows the distance recorded by the lens (∞ at infinity). Checked with Z5, Z6, Z6II, Z6III, Z7, Z7II, Z9, Z50, Zf and Zfc. No frame is shown for Auto-area photos that record only an 81-point grid (Z6 / Z6II / Z7 / Z7II / Z30 / Z50 / Zfc; other grids such as Z5II also) or no AF position. Nikon DSLRs (D-series) have not been checked.
 *   **Focus Peaking**: Detects high-contrast (in-focus) areas in the displayed image and overlays them (`P`). Adjust the threshold with `↑` / `↓`.
 *   **Japanese Path Support**: Includes a correction for garbled (mojibake) paths, so photos in folders with Japanese names can be displayed.
 

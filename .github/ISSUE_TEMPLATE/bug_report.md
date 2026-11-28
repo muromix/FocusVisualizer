@@ -10,7 +10,7 @@ assignees: ''
 **1. Environment / 実行環境**
 - **OS**: (Windows 11 / macOS Apple Silicon etc.)
 - **Lightroom Classic Version**: (e.g., 14.1)
-- **Sony Camera Model**: (e.g., α7R V, α7C)
+- **Camera Model**: (e.g., α7R V, EOS R5, Z6III)
 - **Focus Visualizer Version**: v0.9.4 Alpha
 
 **2. Describe the bug / 不具合の内容**
