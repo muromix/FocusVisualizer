@@ -50,7 +50,7 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 
 ## Getting started
 
-1. Download the ZIP for your OS from **[Releases](https://github.com/muromix/FocusVisualizer/releases/latest)** and extract it.
+1. Download the ZIP for your OS from **[Releases](https://github.com/muromix/FocusVisualizer/releases/latest)** (also on **[BOOTH | Free download](https://angieslab.booth.pm/items/8113027)**) and extract it.
 2. In Lightroom Classic, open **[File] ＞ [Plug-in Manager]**, click **[Add]**, and select the `Focus_Visualizer.lrplugin` folder in the package.
 3. Select a photo and choose **[Library] ＞ [Plug-in Extras] ＞ [Focus Visualizer]**.
 
@@ -103,7 +103,7 @@ If Focus Visualizer saves you time, please consider supporting its development.
 
 **対応**: Sony α・Canon EOS R シリーズ・Nikon Z の RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）
 
-**はじめかた**: [Releases](https://github.com/muromix/FocusVisualizer/releases/latest) から ZIP をダウンロードし、[導入の手引き](Walkthrough/INSTALLATION_GUIDE_JP.md) に沿って Lightroom にプラグインを登録します。個人の利用は無料です。応援は [BOOTH](https://angieslab.booth.pm/) から。
+**はじめかた**: [Releases](https://github.com/muromix/FocusVisualizer/releases/latest) から ZIP をダウンロードし（**[BOOTH | 無料DL](https://angieslab.booth.pm/items/8113027)** からも同じものをダウンロードできます）、[導入の手引き](Walkthrough/INSTALLATION_GUIDE_JP.md) に沿って Lightroom にプラグインを登録します。個人の利用は無料です。応援は [BOOTH](https://angieslab.booth.pm/) から。
 
 ---
 
