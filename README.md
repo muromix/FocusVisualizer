@@ -30,6 +30,8 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 - **Nikon Z** — the AF area recorded in the NEF, also with DX / 1:1 / 16:9 image areas, and the focus distance (∞ at infinity).
 - **Focus peaking** — highlights in-focus areas (`P`).
 - **Lite Mode** — a small, always-on-top window that sits beside Lightroom.
+- **Save the picked frame, ready to post** — with the AF frame and a band of shooting info. Sizes for Instagram (4:5, 1:1, two-slide carousels, Stories / Reels), from the viewer's image or a render made by Lightroom Classic with your crop and edits.
+- **Japanese / English** — switch the viewer's language with one button.
 - **Fast** — images and metadata are read straight from the RAW file, without waiting for Lightroom's previews. While you flick through photos quickly, a lighter image is shown first.
 - **100% local** — no internet connection, no data collection. Your RAW files are only read, never changed.
 
@@ -99,6 +101,8 @@ If Focus Visualizer saves you time, please consider supporting its development.
 - **Sony α のピント情報**: AF エリア・被写体認識の設定・Flexible Spot の大きさ
 - **Nikon Z**: NEF に記録された AF エリア（DX・1:1・16:9 の撮像範囲にも対応）とピントの距離（無限遠は ∞）。オートエリアで 81 点の格子だけが記録された写真では枠は出ません
 - **ピーキング**（`P`）・**Lite モード**（Lightroom の横に置ける小さな窓）
+- **選んだ 1 枚を、そのまま投稿の形に**: AF 枠と撮影情報の帯つきで保存。Instagram の大きさ（4:5・1:1・2 枚つなぎ・ストーリーズ／リール）にも。ビューアーの画像のほか、Lightroom Classic が切り抜き・調整を入れて現像した画像でも保存できます
+- **日本語と英語**: ボタン 1 つで切り替え
 - **すべて手元で動作**: インターネットに接続せず、情報も集めません。RAW ファイルは読むだけで、書き換えません
 
 **対応**: Sony α・Canon EOS R シリーズ・Nikon Z の RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）

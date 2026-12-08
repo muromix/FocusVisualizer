@@ -1,6 +1,6 @@
 # Focus Visualizer - Master Specification (English)
 
-**Applies to**: v0.9.9.6 Alpha
+**Applies to**: v0.9.9.7 Alpha
 
 ## 1. Application Overview
 A viewer that extracts the metadata recorded by the camera (AF position, subject recognition, shooting info, etc.) from Sony Alpha, Canon EOS and Nikon Z RAW images, and overlays the AF frames on the image while staying in sync with Adobe Lightroom Classic.
@@ -19,7 +19,7 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 2.  **Preload Bridge**: Only the channels allowed in `preload.js` are exposed to the UI as `window.api`.
 3.  **Delegated File Writes**: The UI never writes files directly; saving is handled by the main process.
 4.  **CSP**: Network requests from the UI are restricted to the local server (127.0.0.1).
-5.  **Sandbox**: The viewer window runs in Electron's sandbox. It does not open other pages inside the window, and opens only the Buy Me a Coffee page as an external link.
+5.  **Sandbox**: The viewer window runs in Electron's sandbox. It does not open other pages inside the window, and opens only the Buy Me a Coffee page and the BOOTH item page as external links.
 6.  **Refusing browser requests**: The backend refuses requests from web pages opened in your browser, and accepts only requests from the viewer and the Lightroom plug-in on your computer.
 
 ---
@@ -40,8 +40,8 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### Supported Platforms
 | OS | Package | How to Launch | Current Release |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.6 Alpha** |
-| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.6 Alpha** |
+| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.7 Alpha** |
+| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.7 Alpha** |
 
 ---
 
@@ -60,7 +60,20 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### 🔄 Lightroom Sync
 *   **Selection Follow**: Selecting a photo in Lightroom switches the viewer. Pressing `←` / `→` in the viewer moves the selection in Lightroom as well.
 *   **Write-Back**: Ratings (`1`-`5`), color labels (`6`-`9`, `0`), and flags (Pick / Reject) are applied to Lightroom.
-*   **Develop Edits Are Not Reflected**: Crops, straightening, exposure, and other adjustments made in Lightroom are not reflected in the viewer (see Section 4). Rotations in 90° steps are reflected, and the AF frame turns with the photo.
+*   **Develop Edits Are Not Reflected**: Crops, straightening, exposure, and other adjustments made in Lightroom are not reflected in the viewer (see Section 4). Rotations in 90° steps are reflected, and the AF frame turns with the photo. Only when the image in the save settings is "Lightroom render" does the viewer show the image exported by Lightroom (see "Saving" below).
+
+### 💾 Saving (from v0.9.9.7)
+*   **Save settings**: The Save button opens the save settings (over the information panel). There are four tabs — Output, Size, Tone and Band — and the button that saves is inside the settings.
+*   **Image** (Output tab): "Viewer" (the image on screen) or "Lightroom render". With Lightroom render, Lightroom Classic exports the photo with your crop, rotation and edits, and the AF frame is overlaid to match the crop and rotation. The screen also switches to Lightroom's image; to bring in color edits too, press "Update from Lightroom" (`R`). Photos straightened by an angle or with Upright cannot use it (the viewer's image is saved instead). Moving to another photo sets the output back to "Viewer".
+*   **Size**: Original, IG 4:5 (1080×1350), IG 1:1 (1080×1080), two-slide carousels (4:5 / 1:1), Stories / Reels (1080×1920). How the photo fits: "Fit it yourself" (the output frame is shown on screen; zoom and move the photo to fit it), "Whole photo" (with margins), or "Fill the frame" (cut around the main AF point).
+*   **Overlays and band**: The AF frame and peaking (following the viewer's `F` / `P`), and a band of shooting info (a simple band with the items you choose, or the whole information panel). "Made with Focus Visualizer" is always included in the band.
+*   **Tone**: Exposure, contrast and saturation. It is set automatically for each new photo, and shown on screen too while "Show on screen too" is ticked (with a sign at the bottom right of the photo). It is not applied to the Lightroom render.
+*   **Guide lines**: One of thirds, golden ratio, diagonals, center or grid, shown on screen. They go into the saved image only when "Save them" is ticked.
+*   Saving writes a new image file. RAW files are never changed.
+
+### 🌐 Language and Panel Color (from v0.9.9.7)
+*   **Japanese / English**: Buttons, descriptions, messages and the save settings are shown in Japanese or English. Switch with the button above the information panel; the choice is remembered. On first launch, the OS language is used. The information panel's items, the status in the top-left, and the saved band stay in English.
+*   **Panel color**: Dark or cream (the `◐` button above the information panel).
 
 ### 💎 Quality Control
 | Mode | Resolution | Characteristics | Default Status |
@@ -109,6 +122,10 @@ This project does not aim to be a generic image editor. It is a specialized tool
 | `↑` / `↓` | Peaking Threshold |
 | `I` | Layout Cycling (Full Mode only) |
 | `M` / `Shift + M` | **Mode Toggle** (Full ↔ Lite) |
+| `H` | Hide / show the information text (Full Mode only) |
+| `Z` | Where the zoom goes on the next photo (to the AF point ↔ same position) |
+| `E` | Auto exposure (press again on the same photo for ±0) |
+| `R` | Update from Lightroom (when the image to save is "Lightroom render") |
 
 *Note: In Lite Mode, only `←` / `→`, `Space`, and `Shift + M` are available until unlocked.*
 
