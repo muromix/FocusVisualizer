@@ -52,7 +52,7 @@ When you find the keeper, save it ready to post — your Lightroom crop and edit
 
 - Nikon Z: checked with Z5, Z6, Z6II, Z6III, Z7, Z7II, Z9, Z50, Zf and Zfc. Some Auto-area photos record only an 81-point grid; no frame is shown for them. Nikon DSLRs (D-series) have not been checked.
 - Fujifilm and other brands are not supported yet.
-- By default the viewer shows the image as the camera recorded it, so crops, straightening and other edits made in Lightroom are not shown (90° rotations are). To see your crop and edits, choose **Lightroom render** in the save settings (not available for photos with straightening or Upright).
+- By default the viewer shows the image as the camera recorded it, so crops, straightening and other edits made in Lightroom are not shown (90° rotations are). To see your crop and edits, choose **Lightroom render** in the save settings (not available for photos with straightening or Upright). Photos edited in HDR are shown and saved in SDR (a mark at the bottom left tells you); the HDR look cannot be reproduced.
 
 ## Getting started
 
@@ -116,7 +116,7 @@ If Focus Visualizer saves you time, please consider supporting its development.
 
 **対応**: Sony α・Canon EOS R シリーズ・Nikon Z の RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）
 
-ふだんはカメラが記録したままの画像を出すので、Lightroom の切り抜き・角度補正などは表示に入りません（90 度の回転は入ります）。切り抜きや調整を見るときは、保存の設定で「Lightroom で現像」を選んでください（角度補正や Upright を入れた写真では使えません）。
+ふだんはカメラが記録したままの画像を出すので、Lightroom の切り抜き・角度補正などは表示に入りません（90 度の回転は入ります）。切り抜きや調整を見るときは、保存の設定で「Lightroom で現像」を選んでください（角度補正や Upright を入れた写真では使えません）。HDR で現像した写真は SDR で表示・保存します（写真の左下に目印が出ます）。HDR の見え方は再現できません。
 
 **はじめかた**: [Releases](https://github.com/muromix/FocusVisualizer/releases/latest) から ZIP をダウンロードし（**[BOOTH | 無料DL](https://angieslab.booth.pm/items/8113027)** からも同じものをダウンロードできます）、[導入の手引き](Walkthrough/INSTALLATION_GUIDE_JP.md) に沿って Lightroom にプラグインを登録します。個人の利用は無料です。応援は [BOOTH](https://angieslab.booth.pm/) から。
 
