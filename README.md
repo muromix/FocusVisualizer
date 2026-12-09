@@ -30,7 +30,9 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 - **Nikon Z** — the AF area recorded in the NEF, also with DX / 1:1 / 16:9 image areas, and the focus distance (∞ at infinity).
 - **Focus peaking** — highlights in-focus areas (`P`).
 - **Lite Mode** — a small, always-on-top window that sits beside Lightroom.
-- **Save the picked frame, ready to post** — with the AF frame and a band of shooting info. Sizes for Instagram (4:5, 1:1, two-slide carousels, Stories / Reels), from the viewer's image or a render made by Lightroom Classic with your crop and edits.
+- **Save the picked frame, ready to post** — with the AF frame (and peaking, if you like) and a band of shooting info: a simple band with the items you choose, or the full table, in the color you like. Sizes for Instagram (4:5, 1:1, two-slide carousels, Stories / Reels), guide lines (thirds, golden ratio, diagonals and more), an automatic tone, JPG / PNG up to the original resolution.
+- **Your Lightroom edits, with the AF frame** — choose *Lightroom render* and Lightroom Classic renders the photo with your crop and edits; the viewer shows it and moves the AF frame to match the crop and rotation.
+- **Tone and look** — an automatic tone for each photo (it can be turned off), exposure in stops with Auto (`E`), and the information panel in dark or cream.
 - **Japanese / English** — switch the viewer's language with one button.
 - **Fast** — images and metadata are read straight from the RAW file, without waiting for Lightroom's previews. While you flick through photos quickly, a lighter image is shown first.
 - **100% local** — no internet connection, no data collection. Your RAW files are only read, never changed.
@@ -48,7 +50,7 @@ Focus Visualizer reads the AF data that the camera recorded in the RAW file and 
 
 - Nikon Z: checked with Z5, Z6, Z6II, Z6III, Z7, Z7II, Z9, Z50, Zf and Zfc. Some Auto-area photos record only an 81-point grid; no frame is shown for them. Nikon DSLRs (D-series) have not been checked.
 - Fujifilm and other brands are not supported yet.
-- Crops, straightening and other edits made in Lightroom are not shown in the viewer (90° rotations are). This is by design: AF frames are drawn on the image as the camera recorded it.
+- By default the viewer shows the image as the camera recorded it, so crops, straightening and other edits made in Lightroom are not shown (90° rotations are). To see your crop and edits, choose **Lightroom render** in the save settings (not available for photos with straightening or Upright).
 
 ## Getting started
 
@@ -101,11 +103,16 @@ If Focus Visualizer saves you time, please consider supporting its development.
 - **Sony α のピント情報**: AF エリア・被写体認識の設定・Flexible Spot の大きさ
 - **Nikon Z**: NEF に記録された AF エリア（DX・1:1・16:9 の撮像範囲にも対応）とピントの距離（無限遠は ∞）。オートエリアで 81 点の格子だけが記録された写真では枠は出ません
 - **ピーキング**（`P`）・**Lite モード**（Lightroom の横に置ける小さな窓）
-- **選んだ 1 枚を、そのまま投稿の形に**: AF 枠と撮影情報の帯つきで保存。Instagram の大きさ（4:5・1:1・2 枚つなぎ・ストーリーズ／リール）にも。ビューアーの画像のほか、Lightroom Classic が切り抜き・調整を入れて現像した画像でも保存できます
+- **選んだ 1 枚を、そのまま投稿の形に**: AF 枠（お好みでピーキングも）と撮影情報の帯つきで保存。帯は選んだ項目だけの簡潔な帯か全部の表で、色も選べます。Instagram の大きさ（4:5・1:1・2 枚つなぎ・ストーリーズ／リール）・基準線（三分割・黄金比・対角線など）・自動の仕上げ・JPG／PNG（元の解像度まで）
+- **Lightroom の現像に AF 枠を**: 「Lightroom で現像」を選ぶと、Lightroom Classic が切り抜き・調整を入れて現像し、ビューアーはその画像に、切り抜きと回転に合わせて AF 枠を重ねます
+- **仕上げと見た目**: 写真ごとの自動の仕上げ（切ることもできます）・段で動かす露光量と自動（`E`）・情報欄は暗い色か生成り
 - **日本語と英語**: ボタン 1 つで切り替え
+- **速い**: Lightroom のプレビューを待たずに、RAW ファイルから画像と情報を直接読みます。写真を素早く送っている間は、軽い画像を先に出します
 - **すべて手元で動作**: インターネットに接続せず、情報も集めません。RAW ファイルは読むだけで、書き換えません
 
 **対応**: Sony α・Canon EOS R シリーズ・Nikon Z の RAW／Lightroom Classic（v12.0 以上を推奨）／Windows 10・11（64bit）／Mac（Apple シリコン、macOS 13 以上）
+
+ふだんはカメラが記録したままの画像を出すので、Lightroom の切り抜き・角度補正などは表示に入りません（90 度の回転は入ります）。切り抜きや調整を見るときは、保存の設定で「Lightroom で現像」を選んでください（角度補正や Upright を入れた写真では使えません）。
 
 **はじめかた**: [Releases](https://github.com/muromix/FocusVisualizer/releases/latest) から ZIP をダウンロードし（**[BOOTH | 無料DL](https://angieslab.booth.pm/items/8113027)** からも同じものをダウンロードできます）、[導入の手引き](Walkthrough/INSTALLATION_GUIDE_JP.md) に沿って Lightroom にプラグインを登録します。個人の利用は無料です。応援は [BOOTH](https://angieslab.booth.pm/) から。
 
