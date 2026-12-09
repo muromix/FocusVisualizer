@@ -20,6 +20,8 @@ Lightroom Classic doesn't show which AF point the camera used. To check focus, y
 
 Focus Visualizer reads the AF data that the camera recorded in the RAW file and shows it next to Lightroom. You can see at a glance whether the focus landed on the eye — and move on to the next shot.
 
+When you find the keeper, save it ready to post — your Lightroom crop and edits, with the AF frame and a shooting-info band, in Instagram sizes.
+
 ## What it does
 
 - **AF frame on every photo** — the AF position recorded by the camera (toggle with `F`).
@@ -95,6 +97,8 @@ If Focus Visualizer saves you time, please consider supporting its development.
 ## 日本語
 
 **Focus Visualizer** は、Lightroom Classic で選んだ写真を横に表示し、カメラが記録した AF の位置（緑の枠）を重ねるビューアーです。1 枚ずつ等倍に拡大しなくても、ピントが瞳に合っているかをすぐに確かめられます。
+
+選んだ 1 枚は、そのまま投稿できる形で書き出せます。Lightroom で切り抜き・調整を入れた画像に AF 枠と撮影情報の帯を重ね、Instagram の大きさ（4:5・1:1・カルーセル・ストーリーズ／リール）で保存します。ピントの確認から投稿の準備まで、Lightroom の横で終わります。
 
 - **AF の枠を表示**: カメラが記録した AF の位置（`F` で表示・非表示）
 - **Lightroom と連動**: Lightroom で写真を選ぶと切り替わり、ビューアーの `←` / `→` で Lightroom の選択も動きます
