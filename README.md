@@ -33,6 +33,7 @@ When you find the keeper, save it ready to post — your Lightroom crop and edit
 - **Focus peaking** — highlights in-focus areas (`P`).
 - **Lite Mode** — a small, always-on-top window that sits beside Lightroom.
 - **Save the picked frame, ready to post** — with the AF frame (and peaking, if you like) and a band of shooting info: a simple band with the items you choose, or the full table, in the color you like. Sizes for Instagram (4:5, 1:1, two-slide carousels, Stories / Reels), guide lines (thirds, golden ratio, diagonals and more), an automatic tone, JPG / PNG up to the original resolution.
+- **Line up a series** — click the same two spots on each photo, and the subject comes to the same place and size; then save them all at once. Useful for comparing a burst or preparing the pictures for a flip-book.
 - **Your Lightroom edits, with the AF frame** — choose *Lightroom render* and Lightroom Classic renders the photo with your crop and edits; the viewer shows it and moves the AF frame to match the crop and rotation.
 - **Tone and look** — an automatic tone for each photo (it can be turned off), exposure in stops with Auto (`E`), and the information panel in dark or cream.
 - **Japanese / English** — switch the viewer's language with one button.
@@ -108,6 +109,7 @@ If Focus Visualizer saves you time, please consider supporting its development.
 - **Nikon Z**: NEF に記録された AF エリア（DX・1:1・16:9 の撮像範囲にも対応）とピントの距離（無限遠は ∞）。オートエリアで 81 点の格子だけが記録された写真では枠は出ません
 - **ピーキング**（`P`）・**Lite モード**（Lightroom の横に置ける小さな窓）
 - **選んだ 1 枚を、そのまま投稿の形に**: AF 枠（お好みでピーキングも）と撮影情報の帯つきで保存。帯は選んだ項目だけの簡潔な帯か全部の表で、色も選べます。Instagram の大きさ（4:5・1:1・2 枚つなぎ・ストーリーズ／リール）・基準線（三分割・黄金比・対角線など）・自動の仕上げ・JPG／PNG（元の解像度まで）
+- **何枚もの写真をそろえる**: 写真ごとに同じ 2 か所をクリックすると、被写体の位置と大きさがそろい、最後にまとめて保存できます。連写の見比べや、パラパラ動画の素材づくりに
 - **Lightroom の現像に AF 枠を**: 「Lightroom で現像」を選ぶと、Lightroom Classic が切り抜き・調整を入れて現像し、ビューアーはその画像に、切り抜きと回転に合わせて AF 枠を重ねます
 - **仕上げと見た目**: 写真ごとの自動の仕上げ（切ることもできます）・段で動かす露光量と自動（`E`）・情報欄は暗い色か生成り
 - **日本語と英語**: ボタン 1 つで切り替え

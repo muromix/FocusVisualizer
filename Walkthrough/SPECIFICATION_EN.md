@@ -1,6 +1,6 @@
 # Focus Visualizer - Master Specification (English)
 
-**Applies to**: v0.9.9.7 Alpha
+**Applies to**: v0.9.9.8 Alpha
 
 ## 1. Application Overview
 A viewer that extracts the metadata recorded by the camera (AF position, subject recognition, shooting info, etc.) from Sony Alpha, Canon EOS and Nikon Z RAW images, and overlays the AF frames on the image while staying in sync with Adobe Lightroom Classic.
@@ -40,8 +40,8 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 ### Supported Platforms
 | OS | Package | How to Launch | Current Release |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.7 Alpha** |
-| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.7 Alpha** |
+| **Windows 10 / 11 (64bit)** | ZIP (runtimes and ExifTool bundled, no installation) | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.8 Alpha** |
+| **macOS (Apple Silicon)** | `Focus Visualizer.app` | Lightroom: [Library] ＞ [Plug-in Extras] | **v0.9.9.8 Alpha** |
 
 ---
 
@@ -52,6 +52,8 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 *   **Sony Alpha**: In addition to the AF position, Focus Info shows the AF area and subject recognition settings (human eye, animal, etc.). Face frames are currently turned off while we review their issues.
 *   **Green Cross (Sony Alpha, Flexible Spot L / XL)**: With a large spot, the green frame shows where you placed the spot, and a green cross marks the point the camera actually focused on. The cross appears only when the two positions differ.
 *   **Spot Size (Sony Alpha)**: For photos taken with Flexible Spot, Focus Info shows the spot size (XS / S / M / L / XL). It is shown only when the recorded frame matches one of these sizes. With a tracking AF area, it shows "Tracking".
+*   **AF points used (Sony α7C and others)**: For cameras that do not record the size of the AF frame, the phase-detect AF points the camera used are shown as green squares (from v0.9.9.8).
+*   **Focus distance (Dist, Sony Alpha)**: Shows the distance recorded by the camera. When there is no reliable distance, none is shown (from v0.9.9.8).
 *   **Canon EOS**: Displays AF areas from Canon EOS R series metadata.
 *   **Nikon Z**: Shows the AF area recorded in the NEF (position and size), also for photos taken with a DX / 1:1 / 16:9 image area. For Z8 / Z9 Auto-area AF photos that record only the AF points used, each point is shown as a small frame (not with DX / 16:9). Subject Distance shows the distance recorded by the lens (∞ at infinity). Checked with Z5, Z6, Z6II, Z6III, Z7, Z7II, Z9, Z50, Zf and Zfc. No frame is shown for Auto-area photos that record only an 81-point grid (Z6 / Z6II / Z7 / Z7II / Z30 / Z50 / Zfc; other grids such as Z5II also) or no AF position. Nikon DSLRs (D-series) have not been checked.
 *   **Focus Peaking**: Detects high-contrast (in-focus) areas in the displayed image and overlays them (`P`). Adjust the threshold with `↑` / `↓`.
@@ -63,9 +65,12 @@ Following Electron's recommended settings, the renderer (UI) runs with minimal p
 *   **Develop Edits Are Not Reflected**: Crops, straightening, exposure, and other adjustments made in Lightroom are not reflected in the viewer (see Section 4). Rotations in 90° steps are reflected, and the AF frame turns with the photo. Only when the image in the save settings is "Lightroom render" does the viewer show the image exported by Lightroom (see "Saving" below).
 
 ### 💾 Saving (from v0.9.9.7)
-*   **Save settings**: The Save button opens the save settings (over the information panel). There are four tabs — Output, Size, Tone and Band — and the button that saves is inside the settings.
-*   **Image** (Output tab): "Viewer" (the image on screen) or "Lightroom render". With Lightroom render, Lightroom Classic exports the photo with your crop, rotation and edits, and the AF frame is overlaid to match the crop and rotation. The screen also switches to Lightroom's image; to bring in color edits too, press "Update from Lightroom" (`R`). Photos straightened by an angle or with Upright cannot use it (the viewer's image is saved instead). Moving to another photo sets the output back to "Viewer".
+*   **Save settings**: The Save button opens the save settings (over the information panel). There are five tabs — Output, Size, Align, Tone and Band — and the button that saves is inside the settings. Size, quality, guide lines and band are kept for the next photos. The save dialog opens in the last folder you used, also after restarting the app.
+*   **Image** (Output tab): "Viewer" (the image on screen) or "Lightroom render". With Lightroom render, Lightroom Classic exports the photo with your crop, rotation and edits, and the AF frame is overlaid to match the crop and rotation. The screen also switches to Lightroom's image; to bring in color edits too, press "Update from Lightroom" (`R`; dimmed while nothing has changed in Lightroom since the image on screen). Photos straightened by an angle or with Upright cannot use it (the viewer's image is saved instead). Moving to another photo sets the output back to "Viewer".
 *   **Size**: Original, IG 4:5 (1080×1350), IG 1:1 (1080×1080), two-slide carousels (4:5 / 1:1), Stories / Reels (1080×1920). How the photo fits: "Fit it yourself" (the output frame is shown on screen; zoom and move the photo to fit it), "Whole photo" (with margins), or "Fill the frame" (cut around the main AF point).
+*   **Align (from v0.9.9.8)**: Lines up the subject at the same place and size over several photos. Choose a size (such as IG 4:5) first.
+    - **Line up by two spots, save all at once**: Press "Start with this photo" and click two spots on the photo, such as the eye and the base of the beak. On each of the next photos, click the same two spots: the first sets the place, the second sets the size (the photo is not rotated). Press "Save" once at the end; the photos you lined up are saved one by one, and the folder opens when all are done. The reference photo can be shown faintly on top as a guide (it is not saved). Choose the image to save, "Viewer" or "Lightroom", on the strip below the photo. Photos with straightening (angle) or Upright are saved with the viewer's image. It does not make videos or GIFs.
+    - **Open on one point**: Each photo opens with its AF point at the same place in the output frame. Drag the cross to move that place. Photos are saved one at a time.
 *   **Overlays and band**: The AF frame and peaking (following the viewer's `F` / `P`), and a band of shooting info (a simple band with the items you choose, or the whole information panel). "Made with Focus Visualizer" is always included in the band.
 *   **Tone**: Exposure, contrast and saturation. It is set automatically for each new photo, and shown on screen too while "Show on screen too" is ticked (with a sign at the bottom right of the photo). It is not applied to the Lightroom render.
 *   **Guide lines**: One of thirds, golden ratio, diagonals, center or grid, shown on screen. They go into the saved image only when "Save them" is ticked.
